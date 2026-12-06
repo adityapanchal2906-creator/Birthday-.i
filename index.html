@@ -37,7 +37,7 @@
     <label>Letter / message <span id="cnt">0/2000</span>
       <textarea id="fLetter" maxlength="2000" rows="7" placeholder="Apne dil ki baat likho…"></textarea>
     </label>
-    <label>Photos (optional, sirf aapke preview me dikhengi, link me nahi jaati)<input id="fPhotos" type="file" accept="image/*" multiple></label>
+    <label>Photos (optional, 4 tak): apne aap chhoti ho jayengi<input id="fPhotos" type="file" accept="image/*" multiple></label>
     <p id="err"></p>
     <button class="btn" id="make">Surprise banao ✨</button>
   </div>
@@ -48,6 +48,7 @@
   <h2>Surprise ready! 🎁</h2>
   <p class="sub">Ye link <b data-name></b> ko bhejo. Link kholte hi seedha surprise shuru ho jayega.</p>
   <textarea id="linkBox" readonly rows="5"></textarea>
+  <p class="sub" id="linkNote"></p>
   <button class="btn" id="cpy">Link copy karo</button>
   <button class="btn" id="wa">WhatsApp pe bhejo</button>
   <button class="btn ghost" id="prev">▶ Pehle khud dekho</button>
