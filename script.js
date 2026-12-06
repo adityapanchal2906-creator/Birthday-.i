@@ -133,6 +133,7 @@ function resetS1() {
   $("#heart").classList.remove("broke", "hit");
 }
 $("#s1").onclick = () => {
+  startSong();
   if (shooting) return; shooting = true;
   const a = $("#archer"), arrow = $("#arrow"), heart = $("#heart");
   const ar = arrow.getBoundingClientRect(), hr = heart.getBoundingClientRect();
@@ -297,6 +298,15 @@ function confetti(short) {
   })();
 }
 
-// --- SONG (baad me add karenge) ---
-// const song = new Audio("song.mp3"); song.loop = true;
-// document.body.addEventListener("click", () => song.play(), { once: true });
+/* ---------- song: pehli tap par shuru, 🔊 se band/chalu ---------- */
+const song = new Audio("song.m4a");
+song.loop = true; song.volume = 0.7;
+let songOn = false;
+function startSong() {
+  if (songOn) return; songOn = true;
+  song.play().then(() => { $("#snd").hidden = false; }).catch(() => { songOn = false; });
+}
+$("#snd").onclick = () => {
+  if (song.paused) { song.play(); $("#snd").textContent = "🔊"; }
+  else { song.pause(); $("#snd").textContent = "🔇"; }
+};
