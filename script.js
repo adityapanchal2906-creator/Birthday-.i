@@ -18,31 +18,12 @@ $("#make").onclick = async () => {
   $("#err").textContent = "";
   CONFIG.name = name; CONFIG.from = from; CONFIG.age = age;
   CONFIG.messages = msgs; CONFIG.letter = letter.slice(0, 2000);
-  CONFIG.photos = (await Promise.all([...$("#fPhotos").files].slice(0, 4).map(thumb))).filter(Boolean);
+  CONFIG.photos = await Promise.all([...$("#fPhotos").files].slice(0, 8).map(readFile));
   applyConfig();
-  const link = location.href.split("#")[0] + "#d=" + await pack({ n: name, f: from, a: age, m: msgs, l: CONFIG.letter, p: CONFIG.photos });
+  const link = location.href.split("#")[0] + "#d=" + await pack({ n: name, f: from, a: age, m: msgs, l: CONFIG.letter });
   $("#linkBox").value = link;
-  $("#linkNote").textContent = link.length > 9000 ? "⚠️ Link bahut lamba hai. Photos kam karo ya letter chhota karo." : "";
   go(8);
 };
-
-// photo ko gol-chhota (64px) banao taaki link me aa sake
-function thumb(file) {
-  return new Promise(res => {
-    const img = new Image(), u = URL.createObjectURL(file);
-    img.onload = () => {
-      const S = 64, c = document.createElement("canvas"); c.width = c.height = S;
-      const m = Math.min(img.width, img.height);
-      c.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
-      URL.revokeObjectURL(u);
-      let d = c.toDataURL("image/webp", .45);
-      if (!d.startsWith("data:image/webp")) d = c.toDataURL("image/jpeg", .45);
-      res(d);
-    };
-    img.onerror = () => res(null);
-    img.src = u;
-  });
-}
 
 function applyConfig() {
   document.querySelectorAll("[data-name]").forEach(e => e.textContent = CONFIG.name);
@@ -84,7 +65,7 @@ $("#prev").onclick = () => go(1);
 if (location.hash.startsWith("#d=")) {
   $("#s0").classList.remove("on");
   unpack(location.hash.slice(3)).then(d => {
-    Object.assign(CONFIG, { name: d.n, from: d.f, age: d.a, messages: d.m, letter: d.l, photos: d.p || [] });
+    Object.assign(CONFIG, { name: d.n, from: d.f, age: d.a, messages: d.m, letter: d.l, photos: [] });
     applyConfig(); go(1);
   }).catch(() => $("#s0").classList.add("on"));
 }
@@ -193,7 +174,7 @@ function buildTree() {
       c.appendChild(el);
     }
     CONFIG.photos.forEach((p, i) => {
-      const im = document.createElement("img"); im.src = p; im.onerror = () => im.remove();
+      const im = document.createElement("img"); im.src = p;
       const a = (i / CONFIG.photos.length) * 6.28;
       im.style.left = 125 + Math.cos(a) * 70 + "px";
       im.style.top = 90 + Math.sin(a) * 55 + "px";
