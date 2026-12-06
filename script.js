@@ -299,7 +299,7 @@ function confetti(short) {
 }
 
 /* ---------- song: pehli tap par shuru, 🔊 se band/chalu ---------- */
-const song = new Audio("song.m4a");
+const song = new Audio(encodeURI("blue (instrumental) - yung kai.m4a"));
 song.loop = true; song.volume = 0.7;
 let songOn = false;
 function startSong() {
